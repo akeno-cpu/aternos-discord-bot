@@ -1,6 +1,6 @@
-# University Minecraft Discord Bot
+# Aternos Discord Bot
 
-A Discord bot for managing your Aternos Minecraft server directly from your university's Discord server. Students can start, stop, and monitor the server using simple slash commands.
+A Discord bot for managing your Aternos Minecraft server directly from your Discord server. Users can start, stop, and monitor the server using simple slash commands.
 
 ## 🎮 Features
 
@@ -25,7 +25,7 @@ A Discord bot for managing your Aternos Minecraft server directly from your univ
 1. Go to the [Discord Developer Portal](https://discord.com/developers/applications)
 2. Click "New Application" and give it a name (e.g., "University Minecraft Bot")
 3. Go to the "Bot" section and click "Add Bot"
-4. Copy the bot token (keep this secret!) #MTQxOTYyOTcyMTIwMDYyNzg4Mg.GclDCg.gcCIWV5h3Buay5k-b51aQEwcZw-162xI5calZw
+4. Copy the bot token  
 5. Note down the Application ID (Client ID)
 6. Under "Privileged Gateway Intents", enable "Message Content Intent"
 
@@ -48,15 +48,15 @@ A Discord bot for managing your Aternos Minecraft server directly from your univ
 3. Open browser developer tools (F12)
 4. Go to the "Storage" tab (Firefox) or "Application" tab (Chrome)
 5. Find and copy these cookie values:
-   - `ATERNOS_SESSION`
-   - `ATERNOS_SERVER`
+   - `ATERNOS_SESSION` 
+   - `ATERNOS_SERVER` 
 
 ### 4. Install and Configure
 
 1. Clone this repository:
    ```bash
    git clone <your-repo-url>
-   cd university-minecraft-discord-bot
+   cd aternos-discord-bot
    ```
 
 2. Install dependencies:
