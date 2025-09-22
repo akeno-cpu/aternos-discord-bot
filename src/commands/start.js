@@ -14,7 +14,7 @@ module.exports = {
                 .setColor(0xff0000)
                 .setTimestamp();
 
-            return await interaction.reply({ embeds: [embed], ephemeral: true });
+            return await interaction.reply({ embeds: [embed], flags: 64 });
         }
 
         // Defer reply since starting server might take time

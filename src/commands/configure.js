@@ -37,7 +37,7 @@ module.exports = {
                     .setFooter({ text: 'You can now use /start, /stop, and /status commands' })
                     .setTimestamp();
 
-                await interaction.reply({ embeds: [embed], ephemeral: true });
+                await interaction.reply({ embeds: [embed], flags: 64 });
             } else {
                 throw new Error('Failed to verify credentials with Aternos');
             }
@@ -54,7 +54,7 @@ module.exports = {
                 )
                 .setTimestamp();
 
-            await interaction.reply({ embeds: [embed], ephemeral: true });
+            await interaction.reply({ embeds: [embed], flags: 64 });
         }
     },
 };

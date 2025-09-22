@@ -34,11 +34,18 @@ class AternosManager {
 
         return {
             'Cookie': `ATERNOS_SESSION=${this.sessionCookie}; ATERNOS_SERVER=${this.serverCookie}`,
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Accept': 'application/json, text/plain, */*',
             'Accept-Language': 'en-US,en;q=0.9',
+            'Accept-Encoding': 'gzip, deflate, br',
             'Referer': 'https://aternos.org/server/',
-            'X-Requested-With': 'XMLHttpRequest'
+            'Origin': 'https://aternos.org',
+            'X-Requested-With': 'XMLHttpRequest',
+            'Sec-Fetch-Dest': 'empty',
+            'Sec-Fetch-Mode': 'cors',
+            'Sec-Fetch-Site': 'same-origin',
+            'Cache-Control': 'no-cache',
+            'Pragma': 'no-cache'
         };
     }
 
@@ -57,7 +64,7 @@ class AternosManager {
             console.log('🚀 Starting Aternos server...');
             
             const response = await axios.post(
-                `${this.baseURL}/server/ajax/start`,
+                `${this.baseURL}/ajax/server/start`,
                 {},
                 {
                     headers: this.getHeaders(),
@@ -65,7 +72,7 @@ class AternosManager {
                 }
             );
 
-            if (response.data.success) {
+            if (response.data && response.data.success !== false) {
                 console.log('✅ Server start command sent successfully');
                 return {
                     success: true,
@@ -82,6 +89,13 @@ class AternosManager {
             }
         } catch (error) {
             console.error('❌ Error starting server:', error.message);
+            if (error.response && error.response.status === 403) {
+                return {
+                    success: false,
+                    message: '❌ Access denied. Please check your Aternos cookies - they may be expired or invalid.',
+                    status: 'error'
+                };
+            }
             return {
                 success: false,
                 message: '❌ Error starting server: ' + error.message,
@@ -98,7 +112,7 @@ class AternosManager {
             console.log('🛑 Stopping Aternos server...');
             
             const response = await axios.post(
-                `${this.baseURL}/server/ajax/stop`,
+                `${this.baseURL}/ajax/server/stop`,
                 {},
                 {
                     headers: this.getHeaders(),
@@ -106,7 +120,7 @@ class AternosManager {
                 }
             );
 
-            if (response.data.success) {
+            if (response.data && response.data.success !== false) {
                 console.log('✅ Server stop command sent successfully');
                 return {
                     success: true,
@@ -123,6 +137,13 @@ class AternosManager {
             }
         } catch (error) {
             console.error('❌ Error stopping server:', error.message);
+            if (error.response && error.response.status === 403) {
+                return {
+                    success: false,
+                    message: '❌ Access denied. Please check your Aternos cookies - they may be expired or invalid.',
+                    status: 'error'
+                };
+            }
             return {
                 success: false,
                 message: '❌ Error stopping server: ' + error.message,
@@ -139,7 +160,7 @@ class AternosManager {
             console.log('📊 Checking server status...');
             
             const response = await axios.get(
-                `${this.baseURL}/server/ajax/status`,
+                `${this.baseURL}/ajax/server/status`,
                 {
                     headers: this.getHeaders(),
                     timeout: 15000
@@ -161,6 +182,13 @@ class AternosManager {
             };
         } catch (error) {
             console.error('❌ Error getting server status:', error.message);
+            if (error.response && error.response.status === 403) {
+                return {
+                    success: false,
+                    message: '❌ Access denied. Please check your Aternos cookies - they may be expired or invalid.',
+                    status: 'error'
+                };
+            }
             return {
                 success: false,
                 message: '❌ Error getting server status: ' + error.message,
@@ -175,7 +203,7 @@ class AternosManager {
     async getPlayers() {
         try {
             const response = await axios.get(
-                `${this.baseURL}/server/ajax/players`,
+                `${this.baseURL}/ajax/server/players`,
                 {
                     headers: this.getHeaders(),
                     timeout: 15000
@@ -189,6 +217,14 @@ class AternosManager {
             };
         } catch (error) {
             console.error('❌ Error getting players:', error.message);
+            if (error.response && error.response.status === 403) {
+                return {
+                    success: false,
+                    message: '❌ Access denied. Please check your Aternos cookies - they may be expired or invalid.',
+                    players: [],
+                    count: 0
+                };
+            }
             return {
                 success: false,
                 message: '❌ Error getting player list: ' + error.message,
