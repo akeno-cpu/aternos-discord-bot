@@ -172,8 +172,27 @@ Deploy to cloud platforms like:
 - Railway
 - DigitalOcean
 - AWS EC2
+- Koyeb
 
 Make sure to set all environment variables in your hosting platform.
+
+#### Deploy on Koyeb
+
+This bot is a Discord worker, so deploy it as a **worker** service rather than a web service. A public port is not required.
+
+1. Push this repository to GitHub.
+2. In Koyeb, create a **new service** and select the GitHub repository.
+3. Select **Docker** as the build method. The included `Dockerfile` builds and starts the bot.
+4. Set the service type to **Worker**.
+5. Add these secrets as environment variables:
+   - `DISCORD_TOKEN`
+   - `DISCORD_CLIENT_ID`
+   - `DISCORD_GUILD_ID`
+   - `ATERNOS_SESSION`
+   - `ATERNOS_SERVER`
+6. Deploy with the default instance size and set the instance regions as needed.
+
+The Aternos variables are optional if you configure them later with `/configure`, but they are recommended for unattended deployments. Leave the HTTP/port configuration unset.
 
 ### Option 3: VPS
 
